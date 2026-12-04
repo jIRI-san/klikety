@@ -41,7 +41,7 @@ changes as an AI agent.**
 
 - **Never start a PowerShell command with `&` or wrap `.ps1` scripts with `powershell -File`** — both break VS Code Copilot agent auto-approval (it won't approve commands starting with `&` or `powershell`). The terminal is already PowerShell; invoke everything directly:
   - `dotnet build` not `& dotnet build`
-  - `.github/agents/scripts/get-diff-uncommitted.ps1 --files` not `powershell -File .github/agents/scripts/get-diff-uncommitted.ps1 --files`
+  - `.\scripts\Test-UiaWorkerPackage.ps1` not `powershell -File .\scripts\Test-UiaWorkerPackage.ps1`
   - If calling a variable-path executable, assign it first then call by name.
 
 - **Never use `git add -A`, `git add .`, or `git add --all`** — stage only files the agent directly created or modified. Blanket staging risks committing unrelated or temporary files:
@@ -55,10 +55,15 @@ changes as an AI agent.**
 
 ## Skalary Plugins
 
-- Installed plugins are tracked by `.github/.skalary/receipts/*.json`; their managed payloads live under `.github/`.
-- `scripts/skalary/` contains the bootstrapped plugin-management scripts and registry snapshot.
-- Treat receipt-owned files as generated. Change them in the Skalary source repository, then update the plugin rather than editing the installed copy.
-- After a bulk update, require every receipt to reference the same immutable Skalary commit and verify each installed payload hash against `scripts/skalary/registry.json`.
+- Use Skalary skills and companion agents/prompts from the user's Copilot
+  installation. Repository-local Skalary payloads, receipts, staging copies,
+  bootstrap scripts, registry snapshots, and their terminal approvals are retired.
+- Keep project-owned artifacts: design notes, implementation plans, maintenance
+  records, and repository-specific configuration and automation.
+- The repo-specific `/capture-demo` skill and `scripts/readme-demo/` remain local;
+  they are not Skalary payloads.
+- `scripts/Test-KeyboardLayoutPlanRecords.ps1` takes `-SkalarySkillsRoot` to locate
+  the per-user `ci` and `cip` skill scripts without assuming an installation path.
 
 ## Git History
 

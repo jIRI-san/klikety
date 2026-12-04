@@ -27,6 +27,11 @@ When the user says **"update docs"**:
 
 Detailed patterns and implementation guidance in `docs/design-notes/`. The root index file is always loaded first.
 
+Skalary skills and their companion agents/prompts come from the user's Copilot
+installation, not repository-local copies. Keep generated project artifacts
+(design notes, implementation plans, and maintenance records) in the repository.
+Do not reinstall Skalary payloads or plugin-management scripts here.
+
 User guides are indexed in `docs/README.md`: getting started, navigation, settings
 and files, macros, and development. Keep the root `README.md` focused on the app
 pitch, animation, modes, and features; put detailed usage and configuration in

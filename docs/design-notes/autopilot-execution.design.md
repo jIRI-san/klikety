@@ -3,7 +3,6 @@ description: Autonomous plan execution via Copilot CLI — host/container modes,
 globs:
   - scripts/autopilot/**
   - .devcontainer/autopilot/**
-  - .github/agents/autopilot.agent.md
   - .autopilot.json
   - schemas/autopilot.schema.json
 ---
@@ -11,6 +10,13 @@ globs:
 # Autonomous Plan Execution
 
 Infrastructure for delegating implementation plan execution to GitHub Copilot CLI running autonomously — in a host worktree, Docker container, or Windows Sandbox.
+
+The repository retains this project-specific infrastructure, configuration, and
+plan artifacts. Skalary skills and companion agents/prompts are no longer
+installed under `.github/`; install them per user in Copilot instead. Each
+execution environment must provide the `autopilot` agent to its own Copilot CLI;
+a host user's installation is not automatically available inside a container or
+Windows Sandbox.
 
 ## Architecture Overview
 
@@ -153,9 +159,14 @@ Key fields:
 
 Schema: `schemas/autopilot.schema.json`
 
-## Agent Definition (`.github/agents/autopilot.agent.md`)
+## Agent Definition (per-user Copilot installation)
 
-Custom agent loaded by Copilot CLI. Implements the single-phase execution loop:
+The launchers select `--agent autopilot`; there is no repository-local fallback.
+The installed agent must support the legacy single-phase execution loop described
+below. This removal does not migrate or revalidate these legacy launchers against
+newer Skalary agent contracts.
+
+The original agent implements the single-phase execution loop:
 1. Read plan → find next `[ ]` step → mark `[~]`
 2. Implement → build → test → format
 3. `git add <specific-files>` → commit (atomic with plan mark)

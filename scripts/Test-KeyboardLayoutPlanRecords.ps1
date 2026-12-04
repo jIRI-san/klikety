@@ -1,6 +1,10 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
+    [Parameter(Mandatory)]
+    [ValidateNotNullOrEmpty()]
+    [string]$SkalarySkillsRoot,
+
     [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
     [ValidatePattern('^[0-9a-f]{6}$')]
     [string]$RetainedId = '36ef5d'
@@ -9,9 +13,15 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
-$ciScripts = Join-Path $root '.github\skills\ci\scripts'
-$indexScript = Join-Path $root '.github\skills\cip\scripts\Get-PlanIndex.ps1'
+$skillsRoot = (Resolve-Path -LiteralPath $SkalarySkillsRoot -ErrorAction Stop).Path
+$ciScripts = Join-Path $skillsRoot 'ci\scripts'
+$indexScript = Join-Path $skillsRoot 'cip\scripts\Get-PlanIndex.ps1'
 $stateScript = Join-Path $ciScripts 'Get-PlanState.ps1'
+foreach ($scriptPath in @($indexScript, $stateScript)) {
+    if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+        throw "Required per-user Skalary script not found: $scriptPath"
+    }
+}
 $expected = @(
     @{ Id = '000021'; Path = 'docs\implementation-plans\archived\021-keyboard-layout-refresh\plan.md'; Archived = $true },
     @{ Id = $RetainedId; Path = 'docs\implementation-plans\archived\standalone-2026-10-08-36ef5d-keyboard-layout-refresh\plan.md'; Archived = $true }

@@ -39,6 +39,24 @@ do not install global hooks or use the user's config. Running the ordinary suite
 does not establish live tray/input, third-party UIA, or native DPI acceptance.
 See [testing contracts](design-notes/testing.design.md).
 
+## Copilot skills
+
+Use the per-user Copilot installation for Skalary skills and companion
+agents/prompts. Do not install their payloads or plugin-management scripts in
+this repository. Design notes, implementation plans, and maintenance records
+remain project-owned artifacts.
+
+The keyboard-layout plan-record check needs the directory containing the
+per-user `ci` and `cip` skills:
+
+```powershell
+.\scripts\Test-KeyboardLayoutPlanRecords.ps1 -SkalarySkillsRoot C:\path\to\user-installed\skills
+```
+
+The legacy `scripts/autopilot/` launchers remain project-owned automation. They
+require a compatible per-user `autopilot` agent in each execution environment;
+see [their contracts and limitations](design-notes/autopilot-execution.design.md).
+
 ## Isolated Settings runtime fixture
 
 The hook-free `--settings-demo` mode has been removed. Old invocations report an
